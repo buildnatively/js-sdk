@@ -24,6 +24,7 @@ import { NativelyScanner } from "./classes/NativelyScanner.js";
 import { NativelyStorage } from "./classes/NativelyStorage.js";
 import { NativelyFirebaseNotifications } from "./classes/NativelyFirebaseNotifications.js";
 import { NativelyKlaviyoNotifications } from './classes/NativelyKlaviyoNotifications.js';
+import { NativelyWonderPushNotifications } from './classes/NativelyWonderPushNotifications.js';
 import { NativelyCalendar } from "./classes/NativelyCalendar.js";
 
 // Assign natively to the global object
@@ -55,4 +56,5 @@ if (globalContext) {
   globalContext.NativelyCalendar = NativelyCalendar;
   globalContext.NativelyFirebaseNotifications = NativelyFirebaseNotifications;
   globalContext.NativelyKlaviyoNotifications = NativelyKlaviyoNotifications;
+  globalContext.NativelyWonderPushNotifications = NativelyWonderPushNotifications;
 }

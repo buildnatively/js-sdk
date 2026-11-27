@@ -24,6 +24,7 @@ import {NativelyScanner} from "./classes/NativelyScanner";
 import {NativelyStorage} from "./classes/NativelyStorage";
 import {NativelyFirebaseNotifications} from "./classes/NativelyFirebaseNotifications";
 import {NativelyKlaviyoNotifications} from "./classes/NativelyKlaviyoNotifications";
+import type {NativelyWonderPushNotifications} from "./classes/NativelyWonderPushNotifications";
 
 interface NativelyProps {
     natively: Natively;
@@ -52,6 +53,7 @@ interface NativelyProps {
     NativelyStorage: NativelyStorage;
     NativelyFirebaseNotifications: NativelyFirebaseNotifications;
     NativelyKlaviyoNotifications: NativelyKlaviyoNotifications;
+    NativelyWonderPushNotifications: typeof NativelyWonderPushNotifications;
     $agent: never;
 }
 

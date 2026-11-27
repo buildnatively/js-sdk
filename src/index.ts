@@ -43,6 +43,7 @@ export type {RewardedAdSsvOptions} from "./classes/NativelyAdmobRewarded";
 export {NativelyNFCService} from "./classes/NativelyNFCService";
 export {NativelyFirebaseNotifications} from './classes/NativelyFirebaseNotifications';
 export {NativelyKlaviyoNotifications} from './classes/NativelyKlaviyoNotifications';
+export {NativelyWonderPushNotifications} from './classes/NativelyWonderPushNotifications';
 export {NativelyCalendar} from "./classes/NativelyCalendar";
 
 // Hooks
@@ -52,6 +53,6 @@ export {useNatively} from './hooks/useNatively';
 export {generateID} from "./utils/generateID";
 
 // Global stuff
-import "./types";
-import "./inject";
-import "./events";
+import "./types.js";
+import "./inject.js";
+import "./events.js";
