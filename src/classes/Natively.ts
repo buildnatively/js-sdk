@@ -1,4 +1,5 @@
 import globalContext from "../utils/globalThis";
+import {generateID} from "../utils/generateID";
 
 export class Natively {
     isDebug: boolean = false;
@@ -413,6 +414,23 @@ export class Natively {
           undefined,
           "hide_tab_bar"
         );
+    }
+
+    setTabBadge(tabIndex: number, count: number): void {
+        globalContext?.natively.trigger(undefined, 33, undefined, "set_tab_badge", {
+            tabIndex,
+            count,
+        });
+    }
+
+    removeTabBadge(tabIndex: number): void {
+        globalContext?.natively.trigger(undefined, 33, undefined, "remove_tab_badge", {
+            tabIndex,
+        });
+    }
+
+    getTabLabels(callback: (response: {TAB_LABELS: string[]}) => void): void {
+        globalContext?.natively.trigger(generateID(), 33, callback, "get_tab_labels");
     }
 
     reloadWebview(): void {

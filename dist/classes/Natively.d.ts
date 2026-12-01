@@ -71,6 +71,11 @@ export declare class Natively {
     disableWakelock(): void;
     enableScreenshotProtection(toggle: boolean): void;
     hideTabBar(): void;
+    setTabBadge(tabIndex: number, count: number): void;
+    removeTabBadge(tabIndex: number): void;
+    getTabLabels(callback: (response: {
+        TAB_LABELS: string[];
+    }) => void): void;
     reloadWebview(): void;
     getBatteryInfo(callback: Function): void;
     hapticPattern(pattern: string, delay: number): void;
