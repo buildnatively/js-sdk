@@ -25,6 +25,7 @@ export { NativelyAdmobRewarded } from "./classes/NativelyAdmobRewarded.js";
 export { NativelyNFCService } from "./classes/NativelyNFCService.js";
 export { NativelyFirebaseNotifications } from './classes/NativelyFirebaseNotifications.js';
 export { NativelyKlaviyoNotifications } from './classes/NativelyKlaviyoNotifications.js';
+export { NativelyWonderPushNotifications } from './classes/NativelyWonderPushNotifications.js';
 export { NativelyCalendar } from "./classes/NativelyCalendar.js";
 
 // Hooks
@@ -34,6 +35,6 @@ export { useNatively } from './hooks/useNatively.js';
 export { generateID } from "./utils/generateID.js";
 
 // Global stuff
-import "./types";
-import "./inject";
-import "./events";
+import "./types.js";
+import "./inject.js";
+import "./events.js";

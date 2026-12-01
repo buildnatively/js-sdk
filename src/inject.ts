@@ -24,6 +24,7 @@ import {NativelyScanner} from "./classes/NativelyScanner";
 import {NativelyStorage} from "./classes/NativelyStorage";
 import {NativelyFirebaseNotifications} from "./classes/NativelyFirebaseNotifications";
 import {NativelyKlaviyoNotifications} from './classes/NativelyKlaviyoNotifications';
+import {NativelyWonderPushNotifications} from './classes/NativelyWonderPushNotifications';
 import {NativelyCalendar} from "./classes/NativelyCalendar";
 
 
@@ -56,4 +57,5 @@ if (globalContext) {
     globalContext.NativelyCalendar = NativelyCalendar;
     globalContext.NativelyFirebaseNotifications = NativelyFirebaseNotifications;
     globalContext.NativelyKlaviyoNotifications = NativelyKlaviyoNotifications;
+    globalContext.NativelyWonderPushNotifications = NativelyWonderPushNotifications;
 }
