@@ -1,6 +1,11 @@
 import globalContext from "../utils/globalThis";
 import {generateID} from "../utils/generateID";
 
+export interface NativelyTabInfo {
+    url: string;
+    label?: string;
+}
+
 export class Natively {
     isDebug: boolean = false;
     min_app_version: number = 0;
@@ -429,8 +434,8 @@ export class Natively {
         });
     }
 
-    getTabLabels(callback: (response: {TAB_LABELS: string[]}) => void): void {
-        globalContext?.natively.trigger(generateID(), 33, callback, "get_tab_labels");
+    getTabInfo(callback: (response: {tabs: NativelyTabInfo[]}) => void): void {
+        globalContext?.natively.trigger(generateID(), 33, callback, "get_tab_info");
     }
 
     reloadWebview(): void {

@@ -337,8 +337,8 @@ export class Natively {
       tabIndex
     });
   }
-  getTabLabels(callback) {
-    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), 33, callback, "get_tab_labels");
+  getTabInfo(callback) {
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), 33, callback, "get_tab_info");
   }
   reloadWebview() {
     globalContext === null || globalContext === void 0 || globalContext.natively.trigger(undefined, 35, undefined, "reset_webview");

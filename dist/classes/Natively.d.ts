@@ -1,3 +1,7 @@
+export interface NativelyTabInfo {
+    url: string;
+    label?: string;
+}
 export declare class Natively {
     isDebug: boolean;
     min_app_version: number;
@@ -73,8 +77,8 @@ export declare class Natively {
     hideTabBar(): void;
     setTabBadge(tabIndex: number, count: number): void;
     removeTabBadge(tabIndex: number): void;
-    getTabLabels(callback: (response: {
-        TAB_LABELS: string[];
+    getTabInfo(callback: (response: {
+        tabs: NativelyTabInfo[];
     }) => void): void;
     reloadWebview(): void;
     getBatteryInfo(callback: Function): void;
