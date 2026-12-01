@@ -45,6 +45,31 @@ export class NativelyWonderPushNotifications {
         );
     }
 
+    /** Associates the installation with a user ID from your app. */
+    setUserId(userId: string | null, callback: NativelyCallback<WonderPushOperation>): void {
+        globalContext?.natively.trigger(
+            generateID(),
+            MIN_WONDERPUSH_SDK_VERSION,
+            callback,
+            "wonderpush_set_user_id",
+            {userId},
+        );
+    }
+
+    /** Returns to the anonymous installation when the user signs out. */
+    unsetUserId(callback: NativelyCallback<WonderPushOperation>): void {
+        this.setUserId(null, callback);
+    }
+
+    getUserId(callback: NativelyCallback<{userId: string | null} | WonderPushFailure>): void {
+        globalContext?.natively.trigger(
+            generateID(),
+            MIN_WONDERPUSH_SDK_VERSION,
+            callback,
+            "wonderpush_get_user_id",
+        );
+    }
+
     /** Records a custom event that can trigger a WonderPush Popup. */
     trackEvent(
         type: string,
