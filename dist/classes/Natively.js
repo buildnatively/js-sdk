@@ -51,10 +51,11 @@ export class Natively {
     }
   }
   trigger(respId, minVersion, callback, method, body) {
+    var keepCallback = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : false;
     var isTestVersion = globalContext === null || globalContext === void 0 ? void 0 : globalContext.natively.isDebug;
     if (!(globalContext !== null && globalContext !== void 0 && globalContext.natively.injected)) {
       globalContext === null || globalContext === void 0 || globalContext.natively.addObserver(() => {
-        globalContext === null || globalContext === void 0 || globalContext.natively.trigger(respId, minVersion, callback, method, body);
+        globalContext === null || globalContext === void 0 || globalContext.natively.trigger(respId, minVersion, callback, method, body, keepCallback);
       });
       return;
     }
@@ -73,7 +74,9 @@ export class Natively {
       }
       if (globalContext) {
         globalContext[fullMethodName] = function (resp, meta) {
-          delete globalContext[fullMethodName];
+          if (!keepCallback) {
+            delete globalContext[fullMethodName];
+          }
           globalContext === null || globalContext === void 0 || globalContext.$agent.response();
           if (meta !== null && meta !== void 0 && meta.message && isTestVersion) {
             alert("[ERROR] Error message: ".concat(meta.message));

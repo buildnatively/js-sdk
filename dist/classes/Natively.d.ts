@@ -15,7 +15,7 @@ export declare class Natively {
     setDebug(isDebug: boolean): void;
     notify(min?: number, current?: number): void;
     addObserver(fn: Function): void;
-    trigger(respId: string | undefined, minVersion: number, callback: Function | undefined, method: string, body?: any): void;
+    trigger(respId: string | undefined, minVersion: number, callback: Function | undefined, method: string, body?: any, keepCallback?: boolean): void;
     setTabChangedHandler(callback: Function): void;
     removeTabChangedHandler(): void;
     setErrorHandler(callback: Function): void;

@@ -63,11 +63,12 @@ export class Natively {
         callback: Function | undefined,
         method: string,
         body?: any,
+        keepCallback = false,
     ): void {
         const isTestVersion = globalContext?.natively.isDebug;
         if (!globalContext?.natively.injected) {
             globalContext?.natively.addObserver(() => {
-                globalContext?.natively.trigger(respId, minVersion, callback, method, body);
+                globalContext?.natively.trigger(respId, minVersion, callback, method, body, keepCallback);
             });
             return;
         }
@@ -91,7 +92,9 @@ export class Natively {
                     resp: any,
                     meta: { message?: string } | undefined,
                 ) {
-                    delete globalContext[fullMethodName];
+                    if (!keepCallback) {
+                        delete globalContext[fullMethodName];
+                    }
                     globalContext?.$agent.response();
                     if (meta?.message && isTestVersion) {
                         alert(`[ERROR] Error message: ${meta.message}`);
