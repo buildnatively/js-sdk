@@ -28,7 +28,7 @@ export class NativelyInfo {
   }
   app_state(app_state_callback) {
     if (!(globalContext !== null && globalContext !== void 0 && globalContext.natively)) return;
-    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(undefined, 19, app_state_callback, "app_state");
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(undefined, 19, app_state_callback, "app_state", undefined, true);
   }
   keyboard_visibility(keyboard_visibility_callback) {
     if (!(globalContext !== null && globalContext !== void 0 && globalContext.natively)) return;
