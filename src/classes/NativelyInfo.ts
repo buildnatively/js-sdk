@@ -29,7 +29,7 @@ export class NativelyInfo {
 
     app_state(app_state_callback: Function): void {
         if (!globalContext?.natively) return;
-        globalContext?.natively.trigger(undefined, 19, app_state_callback, "app_state");
+        globalContext?.natively.trigger(undefined, 19, app_state_callback, "app_state", undefined, true);
     }
 
     keyboard_visibility(keyboard_visibility_callback: Function): void {
