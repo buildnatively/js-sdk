@@ -1,5 +1,6 @@
 export { Natively } from "./classes/Natively";
 export type { NativelyTabInfo } from "./classes/Natively";
+export type { DeepLinkEvent, DeepLinkListener } from "./deepLinks";
 export { NativelyQuickActions } from "./classes/NativelyQuickActions";
 export { NativelyAppleSignInService } from "./classes/NativelyAppleSignInService";
 export { NativelyClipboard } from "./classes/NativelyClipboard";

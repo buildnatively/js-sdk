@@ -1,5 +1,6 @@
 import globalContext from "../utils/globalThis";
 import {generateID} from "../utils/generateID";
+import {DeepLinkEvent, DeepLinkListener, DeepLinkListeners} from "../deepLinks";
 
 export interface NativelyTabInfo {
     url: string;
@@ -7,6 +8,22 @@ export interface NativelyTabInfo {
 }
 
 export class Natively {
+    private readonly deepLinks = new DeepLinkListeners();
+
+    /** Receive AppsFlyer data when APPSFLYER_ONE_LINK.EMIT_EVENTS is enabled. */
+    addDeepLinkListener(handler: DeepLinkListener): () => void {
+        const unsubscribe = this.deepLinks.add(handler);
+        this.addObserver(() => {
+            this.trigger(undefined, 0, undefined, "appsflyer_deep_link_ready");
+        });
+        return unsubscribe;
+    }
+
+    /** @internal Called by the native bridge for each AppsFlyer deep link. */
+    _dispatchDeepLink(event: DeepLinkEvent): void {
+        this.deepLinks.dispatch(event);
+    }
+
     isDebug: boolean = false;
     min_app_version: number = 0;
     app_version: number = 0;

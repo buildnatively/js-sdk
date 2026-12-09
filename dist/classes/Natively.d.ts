@@ -1,8 +1,14 @@
+import { DeepLinkEvent, DeepLinkListener } from "../deepLinks";
 export interface NativelyTabInfo {
     url: string;
     label?: string;
 }
 export declare class Natively {
+    private readonly deepLinks;
+    /** Receive AppsFlyer data when APPSFLYER_ONE_LINK.EMIT_EVENTS is enabled. */
+    addDeepLinkListener(handler: DeepLinkListener): () => void;
+    /** @internal Called by the native bridge for each AppsFlyer deep link. */
+    _dispatchDeepLink(event: DeepLinkEvent): void;
     isDebug: boolean;
     min_app_version: number;
     app_version: number;

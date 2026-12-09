@@ -3,9 +3,11 @@ function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" 
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 import globalContext from "../utils/globalThis.js";
 import { generateID } from "../utils/generateID.js";
+import { DeepLinkListeners } from "../deepLinks.js";
 export class Natively {
   constructor() {
     var _globalContext$naviga, _globalContext$naviga2;
+    _defineProperty(this, "deepLinks", new DeepLinkListeners());
     _defineProperty(this, "isDebug", false);
     _defineProperty(this, "min_app_version", 0);
     _defineProperty(this, "app_version", 0);
@@ -15,6 +17,19 @@ export class Natively {
     _defineProperty(this, "onTabChanged", null);
     _defineProperty(this, "isIOSApp", (globalContext === null || globalContext === void 0 || (_globalContext$naviga = globalContext.navigator) === null || _globalContext$naviga === void 0 || (_globalContext$naviga = _globalContext$naviga.userAgent) === null || _globalContext$naviga === void 0 ? void 0 : _globalContext$naviga.includes("Natively/iOS")) || false);
     _defineProperty(this, "isAndroidApp", (globalContext === null || globalContext === void 0 || (_globalContext$naviga2 = globalContext.navigator) === null || _globalContext$naviga2 === void 0 || (_globalContext$naviga2 = _globalContext$naviga2.userAgent) === null || _globalContext$naviga2 === void 0 ? void 0 : _globalContext$naviga2.includes("Natively/Android")) || false);
+  }
+  /** Receive AppsFlyer data when APPSFLYER_ONE_LINK.EMIT_EVENTS is enabled. */
+  addDeepLinkListener(handler) {
+    var unsubscribe = this.deepLinks.add(handler);
+    this.addObserver(() => {
+      this.trigger(undefined, 0, undefined, "appsflyer_deep_link_ready");
+    });
+    return unsubscribe;
+  }
+
+  /** @internal Called by the native bridge for each AppsFlyer deep link. */
+  _dispatchDeepLink(event) {
+    this.deepLinks.dispatch(event);
   }
   setDebug(isDebug) {
     if (globalContext) {
