@@ -18,6 +18,7 @@ import {NativelyLocation} from "./classes/NativelyLocation";
 import {NativelyMediaPicker} from "./classes/NativelyMediaPicker";
 import {NativelyMessage} from "./classes/NativelyMessage";
 import {NativelyNFCService} from "./classes/NativelyNFCService";
+import {NativelyBluetooth} from "./classes/NativelyBluetooth";
 import {NativelyNotifications} from "./classes/NativelyNotifications";
 import {NativelyPurchases} from "./classes/NativelyPurchases";
 import {NativelyScanner} from "./classes/NativelyScanner";
@@ -47,6 +48,7 @@ interface NativelyProps {
     NativelyMediaPicker: NativelyMediaPicker;
     NativelyMessage: NativelyMessage;
     NativelyNFCService: NativelyNFCService;
+    NativelyBluetooth: NativelyBluetooth;
     NativelyNotifications: NativelyNotifications;
     NativelyPurchases: NativelyPurchases;
     NativelyScanner: NativelyScanner;

@@ -18,6 +18,7 @@ import {NativelyLocation} from "./classes/NativelyLocation";
 import {NativelyMediaPicker} from "./classes/NativelyMediaPicker";
 import {NativelyMessage} from "./classes/NativelyMessage";
 import {NativelyNFCService} from "./classes/NativelyNFCService";
+import {NativelyBluetooth} from "./classes/NativelyBluetooth";
 import {NativelyNotifications} from "./classes/NativelyNotifications";
 import {NativelyPurchases} from "./classes/NativelyPurchases";
 import {NativelyScanner} from "./classes/NativelyScanner";
@@ -50,6 +51,7 @@ if (globalContext) {
     globalContext.NativelyMediaPicker = NativelyMediaPicker;
     globalContext.NativelyMessage = NativelyMessage;
     globalContext.NativelyNFCService = NativelyNFCService;
+    globalContext.NativelyBluetooth = NativelyBluetooth;
     globalContext.NativelyNotifications = NativelyNotifications;
     globalContext.NativelyPurchases = NativelyPurchases;
     globalContext.NativelyScanner = NativelyScanner;

@@ -44,6 +44,8 @@ export {NativelyAdmobInterstitial} from "./classes/NativelyAdmobInterstitial";
 export {NativelyAdmobRewarded} from "./classes/NativelyAdmobRewarded";
 export type {RewardedAdSsvOptions} from "./classes/NativelyAdmobRewarded";
 export {NativelyNFCService} from "./classes/NativelyNFCService";
+export {NativelyBluetooth} from "./classes/NativelyBluetooth";
+export type {NativelyBluetoothEncoding} from "./classes/NativelyBluetooth";
 export {NativelyFirebaseNotifications} from './classes/NativelyFirebaseNotifications';
 export {NativelyKlaviyoNotifications} from './classes/NativelyKlaviyoNotifications';
 export {NativelyWonderPushNotifications} from './classes/NativelyWonderPushNotifications';
