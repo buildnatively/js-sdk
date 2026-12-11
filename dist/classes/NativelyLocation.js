@@ -3,6 +3,9 @@ function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" 
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 import { generateID } from "../utils/generateID.js";
 import globalContext from "../utils/globalThis.js";
+
+/** A successful background location update sent to the configured webhook. */
+
 export class NativelyLocation {
   constructor() {
     _defineProperty(this, "id", generateID());
@@ -32,6 +35,12 @@ export class NativelyLocation {
   stop() {
     globalContext === null || globalContext === void 0 || globalContext.natively.trigger(this.id, 3, undefined, "location_stop", {});
   }
+
+  /**
+   * Starts native tracking. The callback reports the start result.
+   * Location updates are sent to the configured webhook as
+   * {@link NativelyBackgroundLocationWebhookUpdate}.
+   */
   startBackground(interval, minAccuracyIOS, accuracyTypeIOS, priority_android, responseIdentifier, location_bg_callback) {
     var fallback_to_settings = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : true;
     var params = {

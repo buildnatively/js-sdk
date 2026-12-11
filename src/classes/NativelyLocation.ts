@@ -1,6 +1,20 @@
 import {generateID} from "../utils/generateID";
 import globalContext from "../utils/globalThis";
 
+/** A successful background location update sent to the configured webhook. */
+export interface NativelyBackgroundLocationWebhookUpdate {
+    latitude: number;
+    longitude: number;
+    identifier: string;
+    /** Unix milliseconds when the app prepared or queued the update. */
+    timestamp: number;
+    /** Unix milliseconds of the original fix, or null for a legacy queued update. */
+    captured_at: number | null;
+    /** Horizontal accuracy in metres, or null if unavailable in a legacy queued update. */
+    accuracy: number | null;
+    error: null;
+}
+
 export class NativelyLocation {
     private readonly id: string = generateID();
 
@@ -49,6 +63,11 @@ export class NativelyLocation {
         globalContext?.natively.trigger(this.id, 3, undefined, "location_stop", {});
     }
 
+    /**
+     * Starts native tracking. The callback reports the start result.
+     * Location updates are sent to the configured webhook as
+     * {@link NativelyBackgroundLocationWebhookUpdate}.
+     */
     startBackground(
         interval?: number,
         minAccuracyIOS?: number,

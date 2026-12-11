@@ -9,6 +9,7 @@ export { NativelyNotifications } from "./classes/NativelyNotifications";
 export type { NativelyCallback, NativelyLiveUpdateLifecycleResponse, NativelyLiveUpdatePayload, NativelyLiveUpdatePermissionResponse, NativelyLiveUpdatePoint, NativelyLiveUpdateSegment, NativelyLiveUpdateTemplate, } from "./classes/NativelyNotifications";
 export { NativelyGeolocation } from "./classes/NativelyGeolocation";
 export { NativelyLocation } from "./classes/NativelyLocation";
+export type { NativelyBackgroundLocationWebhookUpdate } from "./classes/NativelyLocation";
 export { NativelyMessage } from "./classes/NativelyMessage";
 export { NativelyStorage } from "./classes/NativelyStorage";
 export { NativelyBiometrics } from "./classes/NativelyBiometrics";
