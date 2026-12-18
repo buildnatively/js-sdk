@@ -88,6 +88,9 @@ export interface NativelyLiveUpdatePermissionResponse {
     opened_settings: boolean;
 }
 
+type PushResult = {status: "SUCCESS" | "FAILED"; message?: string};
+const pushSyncVersion = 51;
+
 export class NativelyNotifications {
     private readonly id: string = generateID();
 
@@ -178,14 +181,39 @@ export class NativelyNotifications {
         );
     }
 
-    setExternalId(data: { externalId?: string }, callback: NativelyCallback): void {
-        globalContext?.natively.trigger(
-            this.id,
-            0,
-            callback,
-            "onesignal_setexternalid",
-            data
-        );
+    /** JWT must be issued by your server. Success acknowledges local dispatch only. */
+    setExternalId(data: { externalId?: string; jwt?: string }, callback: NativelyCallback): void {
+        const verified = Object.prototype.hasOwnProperty.call(data, "jwt");
+        if (verified && !data.jwt?.trim()) {
+            callback({status: "FAILED", message: "Missing JWT"});
+            return;
+        }
+        globalContext?.natively.trigger(generateID(), verified ? pushSyncVersion : 0, callback,
+            verified ? "onesignal_login_jwt" : "onesignal_setexternalid", {...data});
+    }
+
+    /** Register once before login. Fetch a fresh JWT for the current session on invalidation. */
+    onUserJwtInvalidated(callback: NativelyCallback<{externalId: string} | {status: "FAILED"}>): void {
+        globalContext?.natively.trigger(this.id, pushSyncVersion, callback, "onesignal_observe_jwt", {}, true);
+    }
+
+    updateUserJwt(data: {externalId: string; jwt: string}, callback: NativelyCallback<PushResult>): void {
+        globalContext?.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_refresh_jwt", {...data});
+    }
+
+    /** iOS only. Use the absolute unread count after read and on app resume. */
+    setBadgeCount(count: number, callback: NativelyCallback<PushResult>): void {
+        globalContext?.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_badge", {count});
+    }
+
+    /** Android only. IDs of active untagged notifications belonging to this app. */
+    getActiveNotificationIds(callback: NativelyCallback<PushResult & {notificationIds?: number[]}>): void {
+        globalContext?.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_active_ids", {});
+    }
+
+    /** Android only. Use the integer Android notification ID, not a OneSignal UUID. */
+    dismissNotification(data: {notificationId: number}, callback: NativelyCallback<PushResult>): void {
+        globalContext?.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_dismiss", {...data});
     }
 
     removeExternalId(callback: NativelyCallback): void {

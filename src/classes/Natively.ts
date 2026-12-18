@@ -135,7 +135,7 @@ export class Natively {
         }
         if (isTestVersion) {
             console.log(
-                `[DEBUG] Trigger method: ${method}, body: ${JSON.stringify(body)}`,
+                `[DEBUG] Trigger method: ${method}, body: ${JSON.stringify(body, (key, value) => key === "jwt" ? "[redacted]" : value)}`,
             );
         }
         globalContext?.$agent.trigger(method, body);

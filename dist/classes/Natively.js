@@ -112,7 +112,7 @@ export class Natively {
       }
     }
     if (isTestVersion) {
-      console.log("[DEBUG] Trigger method: ".concat(method, ", body: ").concat(JSON.stringify(body)));
+      console.log("[DEBUG] Trigger method: ".concat(method, ", body: ").concat(JSON.stringify(body, (key, value) => key === "jwt" ? "[redacted]" : value)));
     }
     globalContext === null || globalContext === void 0 || globalContext.$agent.trigger(method, body);
   }
