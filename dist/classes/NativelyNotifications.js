@@ -1,8 +1,11 @@
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 import { generateID } from "../utils/generateID.js";
 import globalContext from "../utils/globalThis.js";
+var pushSyncVersion = 51;
 export class NativelyNotifications {
   constructor() {
     _defineProperty(this, "id", generateID());
@@ -67,8 +70,44 @@ export class NativelyNotifications {
   getExternalId(callback) {
     globalContext === null || globalContext === void 0 || globalContext.natively.trigger(this.id, 0, callback, "onesignal_externalid");
   }
+
+  /** JWT must be issued by your server. Success acknowledges local dispatch only. */
   setExternalId(data, callback) {
-    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(this.id, 0, callback, "onesignal_setexternalid", data);
+    var _data$jwt;
+    var verified = Object.prototype.hasOwnProperty.call(data, "jwt");
+    if (verified && !((_data$jwt = data.jwt) !== null && _data$jwt !== void 0 && _data$jwt.trim())) {
+      callback({
+        status: "FAILED",
+        message: "Missing JWT"
+      });
+      return;
+    }
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), verified ? pushSyncVersion : 0, callback, verified ? "onesignal_login_jwt" : "onesignal_setexternalid", _objectSpread({}, data));
+  }
+
+  /** Register once before login. Fetch a fresh JWT for the current session on invalidation. */
+  onUserJwtInvalidated(callback) {
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(this.id, pushSyncVersion, callback, "onesignal_observe_jwt", {}, true);
+  }
+  updateUserJwt(data, callback) {
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_refresh_jwt", _objectSpread({}, data));
+  }
+
+  /** iOS only. Use the absolute unread count after read and on app resume. */
+  setBadgeCount(count, callback) {
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_badge", {
+      count
+    });
+  }
+
+  /** Android only. IDs of active untagged notifications belonging to this app. */
+  getActiveNotificationIds(callback) {
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_active_ids", {});
+  }
+
+  /** Android only. Use the integer Android notification ID, not a OneSignal UUID. */
+  dismissNotification(data, callback) {
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_dismiss", _objectSpread({}, data));
   }
   removeExternalId(callback) {
     globalContext === null || globalContext === void 0 || globalContext.natively.trigger(this.id, 0, callback, "onesignal_removeexternalid");

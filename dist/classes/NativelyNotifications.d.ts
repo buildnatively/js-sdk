@@ -70,6 +70,10 @@ export interface NativelyLiveUpdatePermissionResponse {
     activities_enabled: boolean;
     opened_settings: boolean;
 }
+type PushResult = {
+    status: "SUCCESS" | "FAILED";
+    message?: string;
+};
 export declare class NativelyNotifications {
     private readonly id;
     /**
@@ -118,9 +122,31 @@ export declare class NativelyNotifications {
     requestPermission(fallbackToSettings: boolean, push_register_callback: NativelyCallback): void;
     getPermissionStatus(push_permission_callback: NativelyCallback): void;
     getExternalId(callback: NativelyCallback): void;
+    /** JWT must be issued by your server. Success acknowledges local dispatch only. */
     setExternalId(data: {
         externalId?: string;
+        jwt?: string;
     }, callback: NativelyCallback): void;
+    /** Register once before login. Fetch a fresh JWT for the current session on invalidation. */
+    onUserJwtInvalidated(callback: NativelyCallback<{
+        externalId: string;
+    } | {
+        status: "FAILED";
+    }>): void;
+    updateUserJwt(data: {
+        externalId: string;
+        jwt: string;
+    }, callback: NativelyCallback<PushResult>): void;
+    /** iOS only. Use the absolute unread count after read and on app resume. */
+    setBadgeCount(count: number, callback: NativelyCallback<PushResult>): void;
+    /** Android only. IDs of active untagged notifications belonging to this app. */
+    getActiveNotificationIds(callback: NativelyCallback<PushResult & {
+        notificationIds?: number[];
+    }>): void;
+    /** Android only. Use the integer Android notification ID, not a OneSignal UUID. */
+    dismissNotification(data: {
+        notificationId: number;
+    }, callback: NativelyCallback<PushResult>): void;
     removeExternalId(callback: NativelyCallback): void;
     requestLiveUpdatePermission(callback: NativelyCallback<NativelyLiveUpdatePermissionResponse>): void;
     setupLiveUpdate(data: NativelyLiveUpdatePayload, callback: NativelyCallback<NativelyLiveUpdateLifecycleResponse>): void;
@@ -128,3 +154,4 @@ export declare class NativelyNotifications {
     updateLiveUpdate(data: NativelyLiveUpdatePayload, callback: NativelyCallback<NativelyLiveUpdateLifecycleResponse>): void;
     endLiveUpdate(data: Pick<NativelyLiveUpdatePayload, "id" | "title"> & Partial<NativelyLiveUpdatePayload>, callback: NativelyCallback<NativelyLiveUpdateLifecycleResponse>): void;
 }
+export {};
