@@ -1,3 +1,4 @@
+import { NativelySalesforceNotifications } from "./classes/NativelySalesforceNotifications";
 import { Natively } from "./classes/Natively";
 import { NativelyAdmobBanner } from "./classes/NativelyAdmobBanner";
 import { NativelyAdmobInterstitial } from "./classes/NativelyAdmobInterstitial";
@@ -18,6 +19,7 @@ import { NativelyLocation } from "./classes/NativelyLocation";
 import { NativelyMediaPicker } from "./classes/NativelyMediaPicker";
 import { NativelyMessage } from "./classes/NativelyMessage";
 import { NativelyNFCService } from "./classes/NativelyNFCService";
+import { NativelyBluetooth } from "./classes/NativelyBluetooth";
 import { NativelyNotifications } from "./classes/NativelyNotifications";
 import { NativelyPurchases } from "./classes/NativelyPurchases";
 import { NativelyScanner } from "./classes/NativelyScanner";
@@ -46,6 +48,8 @@ interface NativelyProps {
     NativelyMediaPicker: NativelyMediaPicker;
     NativelyMessage: NativelyMessage;
     NativelyNFCService: NativelyNFCService;
+    NativelyBluetooth: NativelyBluetooth;
+    NativelySalesforceNotifications: NativelySalesforceNotifications;
     NativelyNotifications: NativelyNotifications;
     NativelyPurchases: NativelyPurchases;
     NativelyScanner: NativelyScanner;

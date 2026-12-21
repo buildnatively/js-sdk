@@ -1,3 +1,4 @@
+import {NativelySalesforceNotifications} from "./classes/NativelySalesforceNotifications";
 import globalContext from "./utils/globalThis";
 import {Natively} from "./classes/Natively";
 import {NativelyAdmobBanner} from "./classes/NativelyAdmobBanner";
@@ -52,6 +53,7 @@ if (globalContext) {
     globalContext.NativelyMessage = NativelyMessage;
     globalContext.NativelyNFCService = NativelyNFCService;
     globalContext.NativelyBluetooth = NativelyBluetooth;
+    globalContext.NativelySalesforceNotifications = NativelySalesforceNotifications;
     globalContext.NativelyNotifications = NativelyNotifications;
     globalContext.NativelyPurchases = NativelyPurchases;
     globalContext.NativelyScanner = NativelyScanner;

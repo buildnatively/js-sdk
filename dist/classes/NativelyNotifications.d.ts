@@ -139,7 +139,19 @@ export declare class NativelyNotifications {
     }, callback: NativelyCallback<PushResult>): void;
     /** iOS only. Use the absolute unread count after read and on app resume. */
     setBadgeCount(count: number, callback: NativelyCallback<PushResult>): void;
-    /** Android only. IDs of active untagged notifications belonging to this app. */
+    /** Android only. Bridge 52+ also returns individual OneSignal pushes with their UUIDs. */
+    getActiveNotifications(callback: NativelyCallback<PushResult & {
+        notificationIds?: number[];
+        notifications?: Array<{
+            id: number;
+            extras: {
+                "android.title": string | null;
+                "android.text": string | null;
+                "natively.onesignal.uuid": string;
+            };
+        }>;
+    }>): void;
+    /** @deprecated Use getActiveNotifications instead. */
     getActiveNotificationIds(callback: NativelyCallback<PushResult & {
         notificationIds?: number[];
     }>): void;
@@ -147,6 +159,12 @@ export declare class NativelyNotifications {
     dismissNotification(data: {
         notificationId: number;
     }, callback: NativelyCallback<PushResult>): void;
+    /** Android only. matched indicates whether removal was requested for a unique active push. */
+    dismissNotificationByOneSignalId(data: {
+        oneSignalNotificationId: string;
+    }, callback: NativelyCallback<PushResult & {
+        matched?: boolean;
+    }>): void;
     removeExternalId(callback: NativelyCallback): void;
     requestLiveUpdatePermission(callback: NativelyCallback<NativelyLiveUpdatePermissionResponse>): void;
     setupLiveUpdate(data: NativelyLiveUpdatePayload, callback: NativelyCallback<NativelyLiveUpdateLifecycleResponse>): void;

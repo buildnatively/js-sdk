@@ -100,14 +100,34 @@ export class NativelyNotifications {
     });
   }
 
-  /** Android only. IDs of active untagged notifications belonging to this app. */
-  getActiveNotificationIds(callback) {
+  /** Android only. Bridge 52+ also returns individual OneSignal pushes with their UUIDs. */
+  getActiveNotifications(callback) {
     globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_active_ids", {});
+  }
+
+  /** @deprecated Use getActiveNotifications instead. */
+  getActiveNotificationIds(callback) {
+    this.getActiveNotifications(callback);
   }
 
   /** Android only. Use the integer Android notification ID, not a OneSignal UUID. */
   dismissNotification(data, callback) {
     globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_dismiss", _objectSpread({}, data));
+  }
+
+  /** Android only. matched indicates whether removal was requested for a unique active push. */
+  dismissNotificationByOneSignalId(data, callback) {
+    var uuid = data === null || data === void 0 ? void 0 : data.oneSignalNotificationId;
+    if (typeof uuid !== "string" || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(uuid)) {
+      callback({
+        status: "FAILED",
+        message: "Invalid OneSignal notification UUID"
+      });
+      return;
+    }
+    globalContext === null || globalContext === void 0 || globalContext.natively.trigger(generateID(), 52, callback, "onesignal_dismiss_by_uuid", {
+      oneSignalNotificationId: uuid
+    });
   }
   removeExternalId(callback) {
     globalContext === null || globalContext === void 0 || globalContext.natively.trigger(this.id, 0, callback, "onesignal_removeexternalid");

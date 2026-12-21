@@ -1,3 +1,4 @@
+import { NativelySalesforceNotifications } from "./classes/NativelySalesforceNotifications.js";
 import globalContext from "./utils/globalThis.js";
 import { Natively } from "./classes/Natively.js";
 import { NativelyAdmobBanner } from "./classes/NativelyAdmobBanner.js";
@@ -18,6 +19,7 @@ import { NativelyLocation } from "./classes/NativelyLocation.js";
 import { NativelyMediaPicker } from "./classes/NativelyMediaPicker.js";
 import { NativelyMessage } from "./classes/NativelyMessage.js";
 import { NativelyNFCService } from "./classes/NativelyNFCService.js";
+import { NativelyBluetooth } from "./classes/NativelyBluetooth.js";
 import { NativelyNotifications } from "./classes/NativelyNotifications.js";
 import { NativelyPurchases } from "./classes/NativelyPurchases.js";
 import { NativelyScanner } from "./classes/NativelyScanner.js";
@@ -49,6 +51,8 @@ if (globalContext) {
   globalContext.NativelyMediaPicker = NativelyMediaPicker;
   globalContext.NativelyMessage = NativelyMessage;
   globalContext.NativelyNFCService = NativelyNFCService;
+  globalContext.NativelyBluetooth = NativelyBluetooth;
+  globalContext.NativelySalesforceNotifications = NativelySalesforceNotifications;
   globalContext.NativelyNotifications = NativelyNotifications;
   globalContext.NativelyPurchases = NativelyPurchases;
   globalContext.NativelyScanner = NativelyScanner;

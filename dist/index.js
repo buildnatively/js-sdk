@@ -23,6 +23,8 @@ export { NativelyAdmobBanner } from "./classes/NativelyAdmobBanner.js";
 export { NativelyAdmobInterstitial } from "./classes/NativelyAdmobInterstitial.js";
 export { NativelyAdmobRewarded } from "./classes/NativelyAdmobRewarded.js";
 export { NativelyNFCService } from "./classes/NativelyNFCService.js";
+export { NativelyBluetooth } from "./classes/NativelyBluetooth.js";
+export * from "./classes/NativelySalesforceNotifications.js";
 export { NativelyFirebaseNotifications } from './classes/NativelyFirebaseNotifications.js';
 export { NativelyKlaviyoNotifications } from './classes/NativelyKlaviyoNotifications.js';
 export { NativelyWonderPushNotifications } from './classes/NativelyWonderPushNotifications.js';

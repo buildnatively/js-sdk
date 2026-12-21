@@ -206,14 +206,44 @@ export class NativelyNotifications {
         globalContext?.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_badge", {count});
     }
 
-    /** Android only. IDs of active untagged notifications belonging to this app. */
-    getActiveNotificationIds(callback: NativelyCallback<PushResult & {notificationIds?: number[]}>): void {
+    /** Android only. Bridge 52+ also returns individual OneSignal pushes with their UUIDs. */
+    getActiveNotifications(callback: NativelyCallback<PushResult & {
+        notificationIds?: number[];
+        notifications?: Array<{
+            id: number;
+            extras: {
+                "android.title": string | null;
+                "android.text": string | null;
+                "natively.onesignal.uuid": string;
+            };
+        }>;
+    }>): void {
         globalContext?.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_active_ids", {});
+    }
+
+    /** @deprecated Use getActiveNotifications instead. */
+    getActiveNotificationIds(callback: NativelyCallback<PushResult & {notificationIds?: number[]}>): void {
+        this.getActiveNotifications(callback);
     }
 
     /** Android only. Use the integer Android notification ID, not a OneSignal UUID. */
     dismissNotification(data: {notificationId: number}, callback: NativelyCallback<PushResult>): void {
         globalContext?.natively.trigger(generateID(), pushSyncVersion, callback, "onesignal_dismiss", {...data});
+    }
+
+    /** Android only. matched indicates whether removal was requested for a unique active push. */
+    dismissNotificationByOneSignalId(
+        data: {oneSignalNotificationId: string},
+        callback: NativelyCallback<PushResult & {matched?: boolean}>,
+    ): void {
+        const uuid = data?.oneSignalNotificationId;
+        if (typeof uuid !== "string" || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(uuid)) {
+            callback({status: "FAILED", message: "Invalid OneSignal notification UUID"});
+            return;
+        }
+        globalContext?.natively.trigger(generateID(), 52, callback, "onesignal_dismiss_by_uuid", {
+            oneSignalNotificationId: uuid,
+        });
     }
 
     removeExternalId(callback: NativelyCallback): void {

@@ -1,3 +1,4 @@
+import {NativelySalesforceNotifications} from "./classes/NativelySalesforceNotifications";
 import {Natively} from "./classes/Natively";
 import {NativelyAdmobBanner} from "./classes/NativelyAdmobBanner";
 import {NativelyAdmobInterstitial} from "./classes/NativelyAdmobInterstitial";
@@ -49,6 +50,7 @@ interface NativelyProps {
     NativelyMessage: NativelyMessage;
     NativelyNFCService: NativelyNFCService;
     NativelyBluetooth: NativelyBluetooth;
+    NativelySalesforceNotifications: NativelySalesforceNotifications;
     NativelyNotifications: NativelyNotifications;
     NativelyPurchases: NativelyPurchases;
     NativelyScanner: NativelyScanner;
